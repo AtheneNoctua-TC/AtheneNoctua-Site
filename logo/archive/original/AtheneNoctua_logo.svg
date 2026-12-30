@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="139.2767mm"
+   height="18.319153mm"
+   viewBox="0 0 139.2767 18.319153"
+   version="1.1"
+   id="svg5"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview7"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     showgrid="false" />
+  <defs
+     id="defs2">
+    <rect
+       x="85.337753"
+       y="412.24701"
+       width="753.59802"
+       height="308.52881"
+       id="rect236" />
+  </defs>
+  <g
+     inkscape:label="Calque 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-35.361649,-121.28032)">
+    <text
+       xml:space="preserve"
+       transform="matrix(0.26458333,0,0,0.26458333,-17.211937,10.421053)"
+       id="text234"
+       style="font-weight:300;font-size:93.3333px;line-height:1;font-family:'Londrina Solid';-inkscape-font-specification:'Londrina Solid Light';text-align:center;white-space:pre;shape-inside:url(#rect236);fill:#3e4837;stroke-width:5.62772;stroke-linejoin:bevel;paint-order:markers stroke fill"
+       inkscape:export-filename="AtheneNoctua_logo.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96"><tspan
+         x="199.44999"
+         y="486.80228"
+         id="tspan432"><tspan
+   style="font-weight:900;-inkscape-font-specification:'Londrina Solid Heavy'"
+   id="tspan430">ATHENE</tspan>NOCTUA</tspan></text>
+  </g>
+</svg>
