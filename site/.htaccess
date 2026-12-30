@@ -1,1 +1,11 @@
 ErrorDocument 404 /404.html
+
+RewriteEngine On
+
+# Racine : première langue du navigateur en français -> /fr/, sinon /en/
+RewriteCond %{HTTP:Accept-Language} ^fr [NC]
+RewriteRule ^$ /fr/ [R=302,L]
+RewriteRule ^$ /en/ [R=302,L]
+
+# 302 : la cible changera (sous-domaine du NAS)
+RewriteRule ^g/forscience/?$ https://thibaut-charron.com/forscience/ [R=302,L]
