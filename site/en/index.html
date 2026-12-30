@@ -6,12 +6,28 @@
 <title>Athene Noctua · board games and video games</title>
 <link rel="icon" href="/img/favicon.svg">
 <link rel="stylesheet" href="/style.css">
+<script src="/barre.js" defer></script>
 </head>
 <body>
 <header>
-  <a href="/en/"><img src="/img/logo.svg" alt="Athene Noctua"></a>
+  <a class="marque" href="/en/"><img src="/img/logo.svg" alt="Athene Noctua"></a>
+  <nav>
+    <button type="button" class="bascule" aria-pressed="false" aria-controls="apropos">About</button>
+    <select class="langue" aria-label="Langue / Language">
+      <option value="fr" lang="fr">FR</option>
+      <option value="en" lang="en" selected>EN</option>
+    </select>
+  </nav>
 </header>
+<div class="scene">
+<section id="apropos">
+  <img src="/img/icone.svg" alt="">
+  <p>Athene Noctua, games made by Thibaut Charron.</p>
+  <p>Contact: <button type="button" class="copier">thibautcharron0@gmail.com</button></p>
+  <p class="copie" role="status"><span hidden>Address copied</span></p>
+</section>
 <main></main>
+</div>
 <footer>© Athene Noctua</footer>
 </body>
 </html>
