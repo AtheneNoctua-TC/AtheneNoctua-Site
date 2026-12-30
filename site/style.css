@@ -1,4 +1,4 @@
-:root { --fond: #f4f2e9; --encre: #3e4837; --trait: #3e483726; }
+:root { --fond: #f4f2e9; --encre: #3e4837; --carte: #fbfaf5; --trait: #3e483726; }
 * { box-sizing: border-box; margin: 0; }
 body { background: var(--fond); color: var(--encre); font: 17px/1.55 system-ui, sans-serif; min-height: 100dvh; display: flex; flex-direction: column; }
 a { color: inherit; }
@@ -31,3 +31,19 @@ nav .bascule { padding: 0 16px; border-radius: 8px; }
 nav .bascule[aria-pressed="true"] { background: var(--encre); color: var(--fond); text-decoration: none; }
 @media (prefers-reduced-motion: reduce) { #apropos, .scene.ouvert #apropos, .scene main { transition-duration: 1ms; transition-delay: 0s; } }
 [hidden] { display: none !important; }
+
+/* accueil */
+section { margin-bottom: 56px; scroll-margin-top: 24px; }
+h2 { font-size: 24px; margin-bottom: 20px; text-align: center; }
+.cartes { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
+.carte { width: min(420px, 100%); text-align: center; display: flex; flex-direction: column; background: var(--carte); border: 1px solid var(--trait); border-radius: 12px; overflow: hidden; text-decoration: none; }
+a.carte:hover { border-color: var(--encre); }
+.visuel { height: 240px; display: flex; align-items: center; justify-content: center; }
+.visuel > img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.visuel.jetons img { width: 130px; height: 130px; margin: 0 -10px; border-radius: 50%; filter: drop-shadow(0 3px 6px #0003); }
+.visuel.art { background: url(/img/distrikts-art.jpg) center 12% / cover; align-items: flex-end; padding-bottom: 12px; }
+.visuel.art img { width: 96px; height: 96px; margin: 0 -6px; border: 3px solid var(--carte); }
+.texte { padding: 20px; border-top: 1px solid var(--trait); flex: 1; }
+.texte h3 { height: 72px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px; }
+.texte h3 img { max-height: 100%; max-width: 70%; }
+.texte p { font-size: 15px; }
