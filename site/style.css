@@ -47,3 +47,15 @@ a.carte:hover { border-color: var(--encre); }
 .texte h3 { height: 72px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px; }
 .texte h3 img { max-height: 100%; max-width: 70%; }
 .texte p { font-size: 15px; }
+
+/* fiche jeu */
+.tete { text-align: center; }
+h1 img { display: block; width: min(360px, 80%); margin: 0 auto 16px; }
+.retour { display: inline-block; margin-bottom: 24px; }
+.intro { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; align-items: start; margin: 24px 0 48px; }
+.intro p { margin-bottom: 12px; }
+.intro img, .photos img { width: 100%; height: auto; border-radius: 12px; display: block; }
+.photos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.photos a:first-child { grid-column: 1 / -1; }
+iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; }
+.bouton { display: inline-block; padding: 12px 24px; border-radius: 8px; background: var(--encre); color: var(--fond); text-decoration: none; font-weight: 600; }
