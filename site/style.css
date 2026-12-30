@@ -6,7 +6,8 @@ header { display: flex; flex-direction: column; gap: 12px; align-items: center; 
 header img { display: block; width: min(520px, 85vw); }
 main { flex: 1; width: min(880px, 100% - 48px); margin: 0 auto; padding: 48px 0; }
 h1 { font-size: 36px; line-height: 1.15; }
-footer { padding: 24px; border-top: 1px solid var(--trait); text-align: center; font-size: 14px; }
+footer { padding: 24px; border-top: 1px solid var(--trait); text-align: center; font-size: 14px; display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; }
+.mentions h2 { margin: 32px 0 8px; }
 .erreur { text-align: center; }
 .erreur section { margin-bottom: 48px; }
 

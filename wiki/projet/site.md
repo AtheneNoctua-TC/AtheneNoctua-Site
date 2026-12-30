@@ -15,6 +15,7 @@ Site vitrine de la structure de jeux de plateau et vidéo, en FR (`/fr`) et EN (
 - Video games : For Science (ouvre le jeu). Pas de bloc « More to come » (retiré à la maquette, 2026-12-30).
 - Board game : Distrikts (fiche sur le modèle de https://thibaut-charron.com/distrikts.html, avec vidéo et règles). Copie de la page : `docs/placeholder/distrikts.html`.
 - Mentions légales : site d’un particulier non professionnel (pas de SIRET), seul l’hébergeur est détaillé (OVH SAS, 2 rue Kellermann, 59100 Roubaix, +33 9 72 10 10 07 ; numéro vu sur le forum OVH, pas sur une page officielle) ; contact : thibautcharron0@gmail.com, affiché dans « À propos » ; un clic copie l’adresse (pas de `mailto:`) avec une confirmation en fondu.
+- Pages `/fr/mentions/` et `/en/mentions/` (même nom : le menu de langue ne remplace que `/fr/` par `/en/`), liées en pied de page.
 
 ## Direction artistique
 
@@ -29,6 +30,7 @@ Tout centré : grand logo, menu dessous. Les jeux sont nommés par leur logo, il
 - Hébergement OVH (FTP), domaine athenenoctua-games.com.
 - Racine : français vers `/fr`, sinon `/en`.
 - `/g/forscience` redirige, pour l'instant vers https://thibaut-charron.com/forscience/, plus tard vers un sous-domaine du NAS (ex. jeux.athenenoctua-games.com). OVH mutualisé ne sert pas un jeu du NAS sous la même adresse.
+- For Science reste sur thibaut-charron.com (BAI N°1 rejetée, 2026-12-30). Ses sauvegardes sont liées à l'adresse : avant tout déménagement, prévoir export puis import du `.json`.
 
 ## Organisation
 
