@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Athene Noctua · maquette</title>
+<link rel="icon" href="img/favicon.svg">
+<style>
+  :root { --fond: #f4f2e9; --encre: #3e4837; --carte: #fbfaf5; --trait: #3e483726; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--fond); color: var(--encre); font: 17px/1.55 system-ui, sans-serif; min-height: 100dvh; display: flex; flex-direction: column; }
+  a { color: inherit; }
+  header { display: flex; flex-direction: column; gap: 12px; align-items: center; padding: 32px 24px 12px; border-bottom: 1px solid var(--trait); }
+  header .marque img { display: block; width: min(520px, 85vw); }
+  nav { display: flex; flex-wrap: wrap; gap: 4px clamp(12px, 3vw, 24px); align-items: center; justify-content: center; }
+  nav a, nav button { font: inherit; color: inherit; background: none; border: 0; padding: 8px 0; min-height: 44px; cursor: pointer; text-decoration: none; }
+  nav a:hover, nav button:hover { text-decoration: underline; text-underline-offset: 6px; }
+  nav { position: relative; align-self: stretch; }
+  .copier { font: inherit; color: inherit; background: none; border: 0; padding: 0; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  .copie { font-size: 14px; font-weight: 600; opacity: 0; transition: opacity .4s; }
+  .copie.visible { opacity: 1; }
+  .langue { position: absolute; right: 0; font: inherit; font-weight: 600; color: inherit; background: var(--fond); border: 1px solid var(--trait); border-radius: 8px; padding: 0 8px; height: 44px; cursor: pointer; }
+  @media (max-width: 640px) { .langue { position: static; } }
+  .scene { position: relative; flex: 1; display: flex; flex-direction: column; overflow: hidden; --haut: calc(100dvh - 240px); min-height: var(--haut); }
+  #apropos { position: absolute; z-index: 1; top: 0; left: 0; right: 0; height: var(--haut); margin: 0; padding: 48px 24px; overflow: auto; background: var(--fond); text-align: center; transform: translateY(-100%); opacity: 0; visibility: hidden; transition: transform .8s cubic-bezier(.65, 0, .35, 1), opacity .8s ease, visibility 0s .8s; }
+  #apropos img { width: 120px; margin: 0 auto 24px; display: block; }
+  .scene.ouvert #apropos { transform: none; opacity: 1; visibility: visible; transition: transform .8s cubic-bezier(.65, 0, .35, 1), opacity .8s ease; }
+  .scene main { transition: opacity .8s ease; }
+  .scene.ouvert main { opacity: 0; transition-duration: .3s; }
+  .scene.fini main { display: none; }
+  nav .bascule { padding: 0 16px; border-radius: 8px; }
+  nav .bascule[aria-pressed="true"] { background: var(--encre); color: var(--fond); text-decoration: none; }
+  @media (prefers-reduced-motion: reduce) { #apropos, .scene.ouvert #apropos, .scene main { transition-duration: 1ms; transition-delay: 0s; } }
+  main { flex: 1; width: min(880px, 100% - 48px); margin: 0 auto; padding: 48px 0; }
+  section { margin-bottom: 56px; scroll-margin-top: 24px; }
+  h1 { font-size: 36px; line-height: 1.15; }
+  h2 { font-size: 24px; margin-bottom: 20px; text-align: center; }
+  .cartes { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
+  .carte { width: min(420px, 100%); text-align: center; display: flex; flex-direction: column; background: var(--carte); border: 1px solid var(--trait); border-radius: 12px; overflow: hidden; text-decoration: none; }
+  a.carte:hover { border-color: var(--encre); }
+  .visuel { height: 240px; display: flex; align-items: center; justify-content: center; }
+  .visuel > img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .visuel.jetons img { width: 130px; height: 130px; margin: 0 -10px; border-radius: 50%; filter: drop-shadow(0 3px 6px #0003); }
+  .visuel.art { background: url(img/distrikts-art.jpg) center 12% / cover; align-items: flex-end; padding-bottom: 12px; }
+  .visuel.art img { width: 96px; height: 96px; margin: 0 -6px; border: 3px solid var(--carte); }
+  .texte { padding: 20px; border-top: 1px solid var(--trait); flex: 1; }
+  .texte h3 { height: 72px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px; }
+  .texte h3 img { max-height: 100%; max-width: 70%; }
+  .texte p { font-size: 15px; }
+  .tete { text-align: center; }
+  h1 img { display: block; width: min(360px, 80%); margin: 0 auto 16px; }
+  .retour { display: inline-block; margin-bottom: 24px; }
+  .intro { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; align-items: start; margin: 24px 0 48px; }
+  .intro p { margin-bottom: 12px; }
+  .intro img, .photos img { width: 100%; height: auto; border-radius: 12px; display: block; }
+  .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .photos a:first-child { grid-column: 1 / -1; }
+  iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; }
+  .bouton { display: inline-block; padding: 12px 24px; border-radius: 8px; background: var(--encre); color: var(--fond); text-decoration: none; font-weight: 600; }
+  footer { padding: 24px; border-top: 1px solid var(--trait); text-align: center; font-size: 14px; display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; }
+  #mentions h2 { margin: 32px 0 8px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <a class="marque" href="#"><img src="img/logo.svg" alt="Athene Noctua"></a>
+  <nav>
+    <button type="button" class="bascule" aria-pressed="false" aria-controls="apropos" data-en="About">À propos</button>
+    <select class="langue" aria-label="Langue / Language">
+      <option value="fr" lang="fr">FR</option>
+      <option value="en" lang="en">EN</option>
+    </select>
+  </nav>
+</header>
+
+<div class="scene">
+<section id="apropos">
+  <img src="img/icone.svg" alt="">
+  <p data-en="Athene Noctua, games made by Thibaut Charron.">Athene Noctua, les jeux fabriqués par Thibaut Charron.</p>
+  <p><span data-en="Contact:">Contact :</span> <button type="button" class="copier">thibautcharron0@gmail.com</button></p>
+  <p class="copie" role="status"><span data-en="Address copied">Adresse copiée</span></p>
+</section>
+
+<main id="accueil">
+  <section id="videos">
+    <h2 data-en="Video games">Jeux vidéo</h2>
+    <div class="cartes">
+      <a class="carte" href="https://thibaut-charron.com/forscience/">
+        <div class="visuel"><img src="img/forscience-jeu.png" alt=""></div>
+        <div class="texte"><h3><img src="img/forscience-logo.svg" alt="For Science!"></h3><p data-en="Play in your browser">Jouer dans le navigateur</p></div>
+      </a>
+    </div>
+  </section>
+  <section id="plateau">
+    <h2 data-en="Board games">Jeux de plateau</h2>
+    <div class="cartes">
+      <a class="carte" href="#distrikts">
+        <div class="visuel jetons art"><img src="img/conseiller-Alanna.png" alt=""><img src="img/conseiller-Antonio.png" alt=""><img src="img/conseiller-Chosovi.png" alt=""></div>
+        <div class="texte"><h3><img src="img/distrikts-logo.png" alt="Distrikts"></h3><p data-en="1–4 players · 12+">1 à 4 joueurs · 12 ans et +</p></div>
+      </a>
+    </div>
+  </section>
+</main>
+
+<main id="distrikts" hidden>
+  <a class="retour" href="#plateau" data-en="← Back">← Retour</a>
+  <div class="tete">
+    <h1><img src="img/distrikts-logo.png" alt="Distrikts"></h1>
+    <p data-en="Board game · 2022 · 1–4 players · 12+">Jeu de plateau · 2022 · 1 à 4 joueurs · 12 ans et +</p>
+  </div>
+  <div class="intro">
+    <img src="img/distrikts-art.jpg" alt="Illustration de la boîte de Distrikts">
+    <div>
+      <p data-en="Distrikts is a board game designed and produced by Thibaut Charron, illustrated by Anna Sklyarova.">Distrikts est un jeu de plateau conçu et produit par Thibaut Charron, illustré par Anna Sklyarova.</p>
+      <p data-en="Inspired by city-building video games: players run a district, choose what to build and which policies to apply, with the help of their Advisor.">Inspiré des city builders vidéo : chacun gère le quartier d'une ville, choisit quoi construire et quelles politiques appliquer, avec l'aide de son conseiller.</p>
+      <p><a class="bouton" href="https://thibaut-charron.com/distrikts/distrikts-regles.pdf" data-en="Rulebook (PDF, French, 10 MB)">Lire les règles (PDF, 10 Mo)</a></p>
+    </div>
+  </div>
+  <section>
+    <h2 data-en="Gameplay">En vidéo</h2>
+    <iframe src="https://www.youtube-nocookie.com/embed/k9dpd2qOdx8" title="Distrikts" loading="lazy" allowfullscreen></iframe>
+  </section>
+  <section>
+    <h2 data-en="Photos">Photos</h2>
+    <div class="photos">
+      <a href="img/distrikts-setup.jpg"><img src="img/distrikts-setup.jpg" alt="Une partie installée sur la table"></a>
+      <a href="img/distrikts-board.jpg"><img src="img/distrikts-board.jpg" alt="Plateau de quartier et cartes bâtiments"></a>
+      <a href="img/distrikts-table.jpg"><img src="img/distrikts-table.jpg" alt="Partie en cours"></a>
+    </div>
+  </section>
+</main>
+
+<main id="mentions" class="tete" hidden>
+  <a class="retour" href="#" data-en="← Back">← Retour</a>
+  <h1 data-en="Legal notice">Mentions légales</h1>
+  <h2 data-en="Publisher">Éditeur</h2>
+  <p data-en="This site is published by a private individual, on a non-professional basis.">Ce site est édité par un particulier, à titre non professionnel.</p>
+  <h2 data-en="Host">Hébergeur</h2>
+  <p>OVH SAS<br>2 rue Kellermann, 59100 Roubaix, France<br>+33 9 72 10 10 07</p>
+</main>
+</div>
+
+<footer>
+  <a href="#mentions" data-en="Legal notice">Mentions légales</a>
+</footer>
+
+<script>
+  // Maquette seulement : le vrai site aura des pages séparées sous /fr et /en.
+  const textes = [...document.querySelectorAll('[data-en]')].map(e => [e, e.textContent, e.dataset.en]);
+  const bouton = document.querySelector('.langue');
+  bouton.onchange = () => {
+    const en = bouton.value === 'en';
+    document.documentElement.lang = en ? 'en' : 'fr';
+    textes.forEach(([e, fr, an]) => e.textContent = en ? an : fr);
+  };
+  bouton.onchange(); // le navigateur peut restaurer le choix au rechargement
+  const copie = document.querySelector('.copie');
+  let attente;
+  document.querySelector('.copier').onclick = async e => {
+    await navigator.clipboard.writeText(e.target.textContent); // en cas d'échec : pas de confirmation, l'adresse reste lisible
+    copie.classList.add('visible');
+    clearTimeout(attente);
+    attente = setTimeout(() => copie.classList.remove('visible'), 2000);
+  };
+  const scene = document.querySelector('.scene'), bascule = document.querySelector('.bascule');
+  function apropos(on) {
+    if (on) scrollTo(0, 0);
+    else { scene.classList.remove('fini'); scene.offsetHeight; } // réafficher le contenu d'abord, sinon pas de fondu au retour
+    scene.classList.toggle('ouvert', on);
+    bascule.setAttribute('aria-pressed', on);
+    scene.querySelectorAll('main').forEach(m => m.inert = on);
+  }
+  document.getElementById('apropos').ontransitionend = e => {
+    if (e.propertyName === 'transform' && scene.classList.contains('ouvert')) scene.classList.add('fini');
+  };
+  const accueil = () => { if (location.hash) { history.pushState('', '', location.pathname); vue(); } };
+  bascule.onclick = () => {
+    const on = !scene.classList.contains('ouvert');
+    if (!on) accueil();
+    apropos(on);
+  };
+  document.querySelector('.marque').onclick = e => { e.preventDefault(); accueil(); apropos(false); };
+
+  function vue() {
+    const ancre = location.hash.slice(1);
+    const page = ['distrikts', 'mentions'].includes(ancre) ? ancre : 'accueil';
+    document.querySelectorAll('main').forEach(m => m.hidden = m.id !== page);
+    if (page !== 'accueil') scrollTo(0, 0);
+    else document.getElementById(ancre)?.scrollIntoView();
+  }
+  onhashchange = () => { apropos(false); vue(); };
+  onpopstate = () => { apropos(false); vue(); };
+  vue();
+</script>
+</body>
+</html>
