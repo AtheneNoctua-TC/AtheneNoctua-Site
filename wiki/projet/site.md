@@ -25,6 +25,7 @@ Tout centré : grand logo, menu dessous. Les jeux sont nommés par leur logo, il
 ## Technique
 
 - Low-tech, rien de coûteux : HTML/CSS statique.
+- `site/` = racine web, envoyée telle quelle sur OVH (ni build ni framework). Chemins absolus depuis `/`.
 - Hébergement OVH (FTP), domaine athenenoctua-games.com.
 - Racine : français vers `/fr`, sinon `/en`.
 - `/g/forscience` redirige, pour l'instant vers https://thibaut-charron.com/forscience/, plus tard vers un sous-domaine du NAS (ex. jeux.athenenoctua-games.com). OVH mutualisé ne sert pas un jeu du NAS sous la même adresse.
